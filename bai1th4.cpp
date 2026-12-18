@@ -165,6 +165,35 @@ void del_K(DList *L, char K[30]) {
         printf("Da xoa thanh cong!\n");
     }
 }
+void swapData(Data *a, Data *b) {
+    Data temp = *a;
+    *a = *b;
+    *b = temp;
+}
+void sortByMasv(DList *L) {
+    if (emptyList(*L) || L->pHead->next == NULL) return;
+    for (Node *p = L->pHead; p->next != NULL; p = p->next) {
+        for (Node *q = p->next; q != NULL; q = q->next) {
+            if (p->infor.masv > q->infor.masv) {
+                swapData(&(p->infor), &(q->infor));
+            }
+        }
+    }
+    printf("Da sap xep danh sach tang dan theo ma sinh vien!\n");
+}
+void sortByDiem(DList *L) {
+    if (emptyList(*L) || L->pHead->next == NULL) return;
+    for (Node *p = L->pHead; p->next != NULL; p = p->next) {
+        for (Node *q = p->next; q != NULL; q = q->next) {
+            float dtbP = (p->infor.d1 + p->infor.d2 + p->infor.d3) / 3.0;
+            float dtbQ = (q->infor.d1 + q->infor.d2 + q->infor.d3) / 3.0;
+            if (dtbP < dtbQ) {
+                swapData(&(p->infor), &(q->infor));
+            }
+        }
+    }
+    printf("Da sap xep danh sach giam dan theo diem trung binh!\n");
+}
 void nhap(Data* x) {
     printf("Nhap ma sinh vien: ");
     scanf("%d", &(x->masv));
@@ -229,6 +258,8 @@ int main() {
         printf("7: Tim kiem sinh vien theo ten\n");
         printf("8: Duyet danh sach (Tu cuoi ve dau)\n");
         printf("9: Duyet danh sach (Tu dau den cuoi)\n");
+        printf("10: Sap xep theo ma sinh vien (Tang dan)\n");
+        printf("11: Sap xep theo diem trung binh (Giam dan)\n");
         printf("0: Thoat\n");
         printf("Moi ban chon: ");
         scanf("%d", &chon);
@@ -299,6 +330,16 @@ int main() {
                 break;
             case 9:
                 printf("\n--- Danh sach sinh vien duyet xuoi (Tong: %d) ---\n", L.spt);
+                processList(L);
+                break;
+            case 10:
+                printf("\n--- Sap xep theo ma sinh vien ---\n");
+                sortByMasv(&L);
+                processList(L);
+                break;
+            case 11:
+                printf("\n--- Sap xep theo diem trung binh ---\n");
+                sortByDiem(&L);
                 processList(L);
                 break;
             case 0:
